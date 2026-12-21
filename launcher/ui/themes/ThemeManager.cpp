@@ -31,6 +31,7 @@
 #include "ui/themes/CustomTheme.h"
 #include "ui/themes/DarkTheme.h"
 #include "ui/themes/GlassTheme.h"
+#include "ui/themes/PresetTheme.h"
 #include "ui/themes/SystemTheme.h"
 
 #include "Application.h"
@@ -148,6 +149,21 @@ void ThemeManager::initializeWidgets()
     themeDebugLog() << "Loading Built-in Theme:" << darkThemeId;
     themeDebugLog() << "Loading Built-in Theme:" << addTheme(std::make_unique<BrightTheme>());
     themeDebugLog() << "Loading Built-in Theme:" << addTheme(std::make_unique<GlassTheme>());
+
+    using Colors = PresetTheme::Colors;
+    auto addPreset = [this](const QString& key, const QString& label, Colors colors) {
+        auto id = addTheme(std::make_unique<PresetTheme>(key, label, colors));
+        themeDebugLog() << "Loading Built-in Theme:" << id;
+    };
+    // Window, base, alternate, button, text, muted, accent, selected text, link, border.
+    addPreset("offprism-slate", "Slate",
+              { "#1c2026", "#111418", "#171b20", "#303741", "#edf1f6", "#a0adbf", "#a4c9f5", "#101d30", "#9acaff", "#414b59" });
+    addPreset("offprism-pine", "Pine",
+              { "#192923", "#0e1b17", "#14241e", "#2c443a", "#e7f2e9", "#a2bcae", "#88d6aa", "#092718", "#92e3c9", "#405b50" });
+    addPreset("offprism-ember", "Ember",
+              { "#2b2321", "#1a1615", "#231d1b", "#443530", "#f7ece3", "#c5aca1", "#ffae77", "#341708", "#ffc497", "#60473c" });
+    addPreset("offprism-paper", "Paper",
+              { "#f2efe7", "#fffdf8", "#f7f5ef", "#e5e2d9", "#252c30", "#616968", "#225e73", "#ffffff", "#13576d", "#c6c5ba" });
 
     themeDebugLog() << "<> Initializing System Widget Themes";
     QStringList styles = QStyleFactory::keys();
