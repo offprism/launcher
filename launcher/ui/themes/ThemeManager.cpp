@@ -156,6 +156,8 @@ void ThemeManager::initializeWidgets()
         themeDebugLog() << "Loading Built-in Theme:" << id;
     };
     // Window, base, alternate, button, text, muted, accent, selected text, link, border.
+    addPreset("offprism-onyx", "Onyx",
+              { "#0d0d0e", "#030303", "#101011", "#1c1c1e", "#e7e7e8", "#99999f", "#d4d4d7", "#101011", "#c5c5ca", "#29292c" });
     addPreset("offprism-slate", "Slate",
               { "#1c2026", "#111418", "#171b20", "#303741", "#edf1f6", "#a0adbf", "#a4c9f5", "#101d30", "#9acaff", "#414b59" });
     addPreset("offprism-pine", "Pine",

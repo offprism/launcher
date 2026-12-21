@@ -41,7 +41,7 @@ class PresetTheme final : public FusionTheme {
 
     QString appStyleSheet() override
     {
-        return QStringLiteral(R"(
+        auto style = QStringLiteral(R"(
             QToolTip { color: %1; background: %2; border: 1px solid %3; padding: 4px; }
             QToolBar { background: %4; border: none; spacing: 2px; padding: 2px; }
             QToolBar::separator { background: %3; width: 1px; height: 1px; margin: 4px; }
@@ -53,6 +53,36 @@ class PresetTheme final : public FusionTheme {
             QStatusBar::item { border: none; }
         )").arg(m_colors.text.name(), m_colors.button.name(), m_colors.border.name(), m_colors.window.name(),
                  m_colors.accent.name(), m_colors.onAccent.name());
+
+        if (m_key == "offprism-onyx") {
+            style += QStringLiteral(R"(
+                QPushButton:!flat {
+                    background: palette(button);
+                    border: 1px solid #343437;
+                    border-radius: 4px;
+                    padding: 5px 12px;
+                }
+                QPushButton:!flat:enabled:hover { background: #28282b; }
+                QPushButton:!flat:enabled:pressed, QPushButton:!flat:checked { background: #38383c; }
+                QPushButton:!flat:disabled { border-color: #202022; }
+                QPushButton:!flat:default { border-color: #858589; }
+                QPushButton:!flat:focus { border-color: palette(highlight); }
+                QLineEdit, QPlainTextEdit, QTextEdit {
+                    background: palette(base);
+                    border: 1px solid #303033;
+                    border-radius: 3px;
+                    padding: 3px;
+                }
+                QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus { border-color: #949498; }
+                QComboBox QLineEdit, QAbstractSpinBox QLineEdit, QAbstractItemView QLineEdit {
+                    border: none;
+                    padding: 0;
+                }
+                QToolBar::separator { background: transparent; }
+                QStatusBar { border: none; }
+            )");
+        }
+        return style;
     }
 
    private:
