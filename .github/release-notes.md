@@ -1,11 +1,9 @@
-## OffPrism Piano v1.1.0
+## OffPrism Piano v1.1.1
 
-Five new built-in themes are available from **Change Theme**. You can try them without restarting the launcher. Your current theme stays selected when you update.
+Open **Settings → Appearance → Theme Editor** to customize eight colors and preview the result. **Save copy & apply** keeps the original theme intact.
 
-- **Onyx** pairs a near-black canvas with monochrome controls and a silver selection.
-- **Slate** combines graphite panels with a pale blue selection.
-- **Pine** uses deep greens and mint highlights.
-- **Ember** brings warm charcoal and apricot tones.
-- **Paper** uses ivory backgrounds, dark text and a teal selection.
+- Import and export palettes as `theme.json` files.
+- Choose **Share online** to open your palette in the [web editor](https://offprism.github.io/themes/editor/). Copy a link without signing in or choose **Publish** to submit a public GitHub issue for the [community gallery](https://offprism.github.io/themes/#community).
+- The editor imports colors and a name only. Custom stylesheets and other files are not included.
 
-[Preview the themes](https://offprism.github.io/themes/) · [Choose a download](https://offprism.github.io/download/)
+[Download OffPrism](https://offprism.github.io/download/)
