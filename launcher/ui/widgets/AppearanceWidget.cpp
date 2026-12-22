@@ -35,6 +35,7 @@
  */
 
 #include "AppearanceWidget.h"
+#include "ThemeEditor.h"
 #include "ui_AppearanceWidget.h"
 
 #include <DesktopServices.h>
@@ -87,6 +88,15 @@ AppearanceWidget::AppearanceWidget(bool themesOnly, QWidget* parent)
             [] { DesktopServices::openPath(APPLICATION->themeManager()->getApplicationThemesFolder().path()); });
     connect(m_ui->catPackFolder, &QPushButton::clicked, this,
             [] { DesktopServices::openPath(APPLICATION->themeManager()->getCatPacksFolder().path()); });
+    connect(m_ui->themeEditorButton, &QPushButton::clicked, this, [this] {
+        ThemeEditor editor(this);
+        if (editor.exec() == QDialog::Accepted) {
+            loadThemeSettings();
+            const auto index = m_ui->widgetStyleComboBox->findData(editor.savedId());
+            if (index >= 0)
+                m_ui->widgetStyleComboBox->setCurrentIndex(index);
+        }
+    });
     connect(m_ui->reloadThemesButton, &QPushButton::pressed, this, &AppearanceWidget::loadThemeSettings);
 }
 
