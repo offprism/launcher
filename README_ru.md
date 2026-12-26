@@ -24,6 +24,8 @@
 
 </div>
 
+**[Присоединиться к Discord-серверу OffPrism](https://discord.gg/afFCUJRgzP)**
+
 </div>
 
 ## Возможности

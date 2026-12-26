@@ -24,6 +24,8 @@ A fork of [Prism Launcher](https://prismlauncher.org/) — **not** endorsed by o
 
 </div>
 
+**[Join OffPrism on Discord](https://discord.gg/afFCUJRgzP)**
+
 </div>
 
 ## Features
